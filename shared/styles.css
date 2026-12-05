@@ -326,3 +326,14 @@ a.link { text-decoration: underline; display: inline-flex; align-items: center; 
 .des-codigo input { font: inherit; font-size: 20px; padding: 14px 16px; border-radius: var(--r2); border: 2px solid var(--line); background: var(--surface); color: var(--text); }
 .des-codigo input:focus { outline: none; border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .des-item { transition: none; } }
+
+/* ---------- tutor de la IA (burbuja) ---------- */
+.profe { display: flex; gap: var(--s3); align-items: flex-start; margin: var(--s3) 0; }
+.profe-av { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; border-radius: 50%; background: var(--pill-bg); border: 1px solid var(--pill-line); }
+.profe-txt { flex: 1; min-width: 0; padding: var(--s3) var(--s4); border-radius: 4px var(--r3, 18px) var(--r3, 18px) var(--r3, 18px); background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+.profe-txt p { margin: var(--s1) 0 0; }
+.profe-txt ol { margin: var(--s2) 0 0; padding-left: 1.3em; }
+.profe-nombre { display: block; font-size: 13px; color: var(--text-3); font-weight: 700; letter-spacing: .02em; }
+.des-card .profe { margin: 0; }
+.des-card .profe-txt { background: transparent; border: 0; padding: 0; }
+.des-msg { font-weight: 700; }

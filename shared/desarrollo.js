@@ -18,6 +18,10 @@
   const num = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
   const nombre = (LS('mision_nombre') || '').trim();
   const MAX_LETRAS = 1200;
+  /* El tutor de la IA: para cambiarle el nombre o el dibujo, basta con tocar estas dos líneas
+     (o definir `profe: { nombre, avatar }` dentro de window.DESARROLLO). */
+  const PROFE = Object.assign({ nombre: 'Profe Búho', avatar: '🦉' }, CFG.profe || {});
+  const burbuja = (html, extra) => `<div class="profe ${extra || ''}"><span class="profe-av" aria-hidden="true">${PROFE.avatar}</span><div class="profe-txt"><b class="profe-nombre">${esc(PROFE.nombre)}</b>${html}</div></div>`;
 
   let datos = {};
   try { datos = JSON.parse(LS(KEY) || '{}') || {}; } catch (e) { datos = {}; }
@@ -63,7 +67,7 @@
       ${cab(`<a class="icon-btn" href="${esc(CFG.volver)}" aria-label="Volver" style="display:grid;place-items:center;text-decoration:none">←</a>`, '<span class="brand">Examen de desarrollo</span>')}
       <p class="kicker">${esc(CFG.titulo)}</p>
       <h1>${nombre ? esc(nombre) + ', r' : 'R'}esponde con tus palabras</h1>
-      <p class="des-sub">La IA corrige con los mismos apartados que el profe, te dice qué te falta y te da pistas. Puedes mejorar cada respuesta las veces que quieras: se guarda tu mejor nota.</p>
+      ${burbuja(`<p>${nombre ? '¡Hola, ' + esc(nombre) + '!' : '¡Hola!'} Soy ${esc(PROFE.nombre)}, una IA. Corrijo con los mismos apartados que tu profe, te digo qué te falta y te doy pistas. Puedes mejorar cada respuesta las veces que quieras: se guarda tu mejor nota.</p>`)}
       ${aviso ? `<p class="des-aviso" role="alert">${esc(aviso)}</p>` : ''}
       ${!estado.ia ? '<p class="des-aviso" role="alert">La IA todavía no está activada en esta web (falta la clave de Gemini). Avisa a Edgar.</p>' : ''}
       ${pideCodigo ? `
@@ -145,7 +149,7 @@
     if (ocupado) return;
     const q = estado.preguntas[i]; const r = reg(q.id);
     if (texto.trim().length < 10) { document.getElementById('estado').textContent = 'Escribe una respuesta un poco más larga (al menos una frase) y la corrijo.'; document.getElementById('resp').focus(); return; }
-    bloquear(true, '🧠 Corrigiendo tu respuesta… puede tardar unos segundos.');
+    bloquear(true, `${PROFE.avatar} ${PROFE.nombre} está leyendo tu respuesta… puede tardar unos segundos.`);
     try {
       const j = await api('/api/corregir', { materia: CFG.materia, id: q.id, respuesta: texto, accion: 'corregir', intento: r.intentos.length + 1, codigo });
       if (j.vacia) { bloquear(false, j.mensaje); document.getElementById('resp').focus(); return; }
@@ -162,12 +166,12 @@
   async function ayuda(i, texto) {
     if (ocupado) return;
     const q = estado.preguntas[i];
-    bloquear(true, '💡 Pensando una pista…');
+    bloquear(true, `${PROFE.avatar} ${PROFE.nombre} está pensando una pista…`);
     try {
       const j = await api('/api/corregir', { materia: CFG.materia, id: q.id, respuesta: texto, accion: 'ayuda', codigo });
       const a = j.ayuda; const caja = document.getElementById('ayuda');
       caja.hidden = false;
-      caja.innerHTML = `${a.animo ? `<p>${esc(a.animo)}</p>` : ''}<p class="des-guia">🧭 ${esc(a.pregunta)}</p>${a.pasos.length ? `<ol>${a.pasos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : ''}`;
+      caja.innerHTML = burbuja(`${a.animo ? `<p>${esc(a.animo)}</p>` : ''}<p class="des-guia">🧭 ${esc(a.pregunta)}</p>${a.pasos.length ? `<ol>${a.pasos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : ''}`);
       bloquear(false, '');
       caja.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } catch (e) { falloRed(e, i); }
@@ -185,7 +189,7 @@
       ${cab(volverLista, `<div class="bar" aria-hidden="true"><i style="width:${Math.round(pct * 100)}%"></i></div>`, `<span class="pill-star">${num(c.nota)}/${num(c.max)}</span>`)}
       <p class="kicker">Intento ${info.n} · pregunta ${i + 1}</p>
       <h1 id="res-titulo" tabindex="-1" class="des-gran"><span class="num">${num(c.nota)}</span><small> / ${num(c.max)}</small></h1>
-      <p class="des-msg" role="status">${msg}</p>
+      <div class="des-msg" role="status">${burbuja(`<p>${msg}</p>`)}</div>
       ${mejora}
       <ul class="des-crit">
         ${c.criterios.map((k, n) => {
@@ -203,6 +207,7 @@
         <button class="btn ${pct < 1 ? 'ghost' : 'primary'}" id="sig">${i + 1 < estado.preguntas.length ? 'Siguiente pregunta →' : 'Ver mis notas'}</button>
       </div>
       ${revelar ? `<details class="des-modelo"><summary>👀 Ver la respuesta modelo</summary><p>${esc(modelo)}</p></details>` : '<p class="des-nota-pie">La respuesta modelo se desbloquea al 2.º intento o con la nota máxima.</p>'}
+      <p class="des-nota-pie">${esc(PROFE.nombre)} es una IA y a veces se equivoca. Si una nota no te cuadra, enséñasela a tu profe.</p>
       <details class="des-modelo"><summary>📝 Mi respuesta</summary><p>${esc(texto)}</p></details>`;
     document.getElementById('atras').addEventListener('click', lista);
     const m = document.getElementById('mejorar'); if (m) m.addEventListener('click', () => pregunta(i, texto));
