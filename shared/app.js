@@ -5,6 +5,7 @@
   const app = document.getElementById('app');
   const LETRAS = ['A', 'B', 'C', 'D'];
   const CFG = window.MATERIA || {};              // cada asignatura define su configuración en su index.html
+  document.documentElement.dataset.m = String(CFG.prefijo || '').replace(/[_\d]/g, '');
   const PREFIJO = CFG.prefijo || 'mfyq_';        // separa el progreso de cada asignatura
   const LARGO_MISION = CFG.largo || 8;
   const NOMBRE_COMUN = 'mision_nombre';          // el nombre se pregunta una sola vez

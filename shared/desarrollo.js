@@ -10,6 +10,7 @@
   const CFG = window.DESARROLLO;
   const app = document.getElementById('app');
   const KEY = CFG.prefijo + 'desarrollo';
+  document.documentElement.dataset.m = String(CFG.prefijo || '').replace(/[_\d]/g, '');
   const LS = (k, v) => {
     try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ }
     return null;
@@ -67,7 +68,7 @@
       ${cab(`<a class="icon-btn" href="${esc(CFG.volver)}" aria-label="Volver" style="display:grid;place-items:center;text-decoration:none">←</a>`, '<span class="brand">Examen de desarrollo</span>')}
       <p class="kicker">${esc(CFG.titulo)}</p>
       <h1>${nombre ? esc(nombre) + ', r' : 'R'}esponde con tus palabras</h1>
-      ${burbuja(`<p>${nombre ? '¡Hola, ' + esc(nombre) + '!' : '¡Hola!'} Soy ${esc(PROFE.nombre)}, una IA. Corrijo con los mismos apartados que tu profe, te digo qué te falta y te doy pistas. Puedes mejorar cada respuesta las veces que quieras: se guarda tu mejor nota.</p>`)}
+      ${burbuja(`<p>${nombre ? '¡Hola, ' + esc(nombre) + '!' : '¡Hola!'} Soy ${esc(PROFE.nombre)}, una IA. Te corrijo por apartados y te doy pistas. Mejora cada respuesta las veces que quieras: se guarda tu mejor nota.</p>`)}
       ${aviso ? `<p class="des-aviso" role="alert">${esc(aviso)}</p>` : ''}
       ${!estado.ia ? '<p class="des-aviso" role="alert">La IA todavía no está activada en esta web (falta la clave de Gemini). Avisa a Edgar.</p>' : ''}
       ${pideCodigo ? `
@@ -194,8 +195,8 @@
       <ul class="des-crit">
         ${c.criterios.map((k, n) => {
           const t = k.puntos >= k.max ? 'ok' : k.puntos > 0 ? 'medio' : 'mal';
-          const ico = t === 'ok' ? '✔' : t === 'medio' ? '◐' : '✘';
-          const titulo = t === 'ok' || revelar ? esc(k.t) : `Apartado ${n + 1} · todavía no lo tienes del todo`;
+          const ico = t === 'ok' ? '✔' : t === 'medio' ? '◐' : '○';
+          const titulo = t === 'ok' || revelar ? esc(k.t) : `Apartado ${n + 1}`;
           return `<li class="${t}"><div class="des-crit-top"><span class="des-ico" aria-hidden="true">${ico}</span><span class="des-crit-t">${titulo}</span><b class="num">${num(k.puntos)}/${num(k.max)}</b></div>${k.comentario ? `<p>${esc(k.comentario)}</p>` : ''}</li>`;
         }).join('')}
       </ul>
