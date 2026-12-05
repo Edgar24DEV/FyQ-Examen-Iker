@@ -112,11 +112,12 @@ async function llamar({ sistema, usuario, esquema, clave, modelo, fetchImpl }) {
     generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: esquema, maxOutputTokens: 4096 },
   });
   const pedir = (m) => {
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 40000);
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 22000);
     return f(urlModelo(m), { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': clave }, body: cuerpo, signal: ctl.signal }).finally(() => clearTimeout(t));
   };
-  let r = await pedir(modelo);
-  if (r.status === 404 && modelo !== MODELO_RESPALDO) r = await pedir(MODELO_RESPALDO);
+  const pedirOk = (m) => pedir(m).catch((e) => { if (e && e.name === 'AbortError') { const x = new Error('tiempo'); x.status = 504; throw x; } throw e; });
+  let r = await pedirOk(modelo);
+  if (r.status === 404 && modelo !== MODELO_RESPALDO) r = await pedirOk(MODELO_RESPALDO);
   if (!r.ok) { const e = new Error('gemini ' + r.status); e.status = r.status; throw e; }
   const j = await r.json();
   if (j.promptFeedback && j.promptFeedback.blockReason) { const e = new Error('bloqueado'); e.status = 422; throw e; }
@@ -128,7 +129,7 @@ async function llamar({ sistema, usuario, esquema, clave, modelo, fetchImpl }) {
 
 async function conReintento(fn) {
   try { return await fn(); }
-  catch (e) { if (e.status === 429 || e.status === 401 || e.status === 403 || e.status === 400 || e.status === 422) throw e; return fn(); }   // un segundo intento si el JSON vino roto o hubo un fallo puntual
+  catch (e) { if (e.status === 429 || e.status === 401 || e.status === 403 || e.status === 400 || e.status === 422 || e.status === 504) throw e; return fn(); }   // un segundo intento si el JSON vino roto o hubo un fallo puntual
 }
 
 async function corregir({ preg, respuesta, intento = 1, clave, modelo = MODELO_DEFECTO, fetchImpl }) {

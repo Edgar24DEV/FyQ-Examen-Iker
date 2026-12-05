@@ -41,6 +41,7 @@ module.exports = async (req, res) => {
     console.error('corregir', s || '', e && e.message);
     if (s === 429) return err(res, 503, 'ocupada', 'La IA está ocupada ahora mismo. Prueba otra vez en un minuto.');
     if (s === 401 || s === 403) return err(res, 503, 'clave', 'La clave de Gemini no es válida o no tiene permiso. Revisa la variable GEMINI_API_KEY en Vercel.');
+    if (s === 504) return err(res, 504, 'tiempo', 'Gemini no contesta (tarda demasiado). Avisa a Edgar: puede ser la clave o el modelo (abre /api/diagnostico).');
     if (s === 400) return err(res, 503, 'ia', 'Gemini ha rechazado la petición (revisa el modelo en GEMINI_MODEL).');
     if (s === 422) return err(res, 422, 'bloqueado', 'La IA no ha podido revisar esa respuesta. Prueba a escribirla de otra forma.');
     return err(res, 502, 'ia', 'No he podido corregir ahora. Prueba otra vez en un momento.');
