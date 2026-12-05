@@ -31,7 +31,12 @@
       </a>
       <a class="planet" href="historia/">
         <span class="p-emoji" aria-hidden="true">🏺</span>
-        <span class="p-txt"><b>Historia</b><small>Tema 3: el islam y al-Ándalus</small><span class="stats" id="st-hist"></span></span>
+        <span class="p-txt"><b>Historia · Tema 3</b><small>El islam y al-Ándalus</small><span class="stats" id="st-hist"></span></span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="planet" href="historia4/">
+        <span class="p-emoji" aria-hidden="true">🏰</span>
+        <span class="p-txt"><b>Historia · Tema 4</b><small>Feudalismo, Carlomagno y la economía feudal</small><span class="stats" id="st-hist4"></span></span>
         <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="planet" href="mates/">
@@ -51,7 +56,7 @@
       function leer(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
       function nombre() { try { return localStorage.getItem('mision_nombre') || ''; } catch (e) { return ''; } }
       var n = nombre(); if (n) document.getElementById('hola').textContent = 'Hola, ' + n + ' 👋';
-      [['mfyq_perfil', 'st-fyq'], ['mhist_perfil', 'st-hist'], ['mmat_perfil', 'st-mat'], ['mmus_perfil', 'st-mus']].forEach(function (par) {
+      [['mfyq_perfil', 'st-fyq'], ['mhist_perfil', 'st-hist'], ['mhist4_perfil', 'st-hist4'], ['mmat_perfil', 'st-mat'], ['mmus_perfil', 'st-mus']].forEach(function (par) {
         var p = leer(par[0]); if (!p) return;
         document.getElementById(par[1]).textContent = '⭐ ' + (p.estrellas || 0) + ' · ' + (p.misiones || 0) + ' misiones';
       });

@@ -21,12 +21,12 @@ const post = async (body, env = {}) => {
 };
 
 test('banco: cada pregunta suma sus puntos y los ids son únicos', () => {
-  const ids = new Set();
-  for (const q of MATERIAS.historia.preguntas) {
+  for (const m of Object.keys(MATERIAS)) { const ids = new Set();
+  for (const q of MATERIAS[m].preguntas) {
     assert.ok(!ids.has(q.id)); ids.add(q.id);
     assert.equal(q.criterios.reduce((a, c) => a + Math.round(c.p * 100), 0), Math.round(q.puntos * 100), q.id);
     assert.ok(q.criterios.every((c) => Math.round(c.p * 100) % 5 === 0), q.id);
-  }
+  } }
 });
 test('lista pública: no filtra modelo ni criterios', () => {
   const s = JSON.stringify(publicas('historia'));

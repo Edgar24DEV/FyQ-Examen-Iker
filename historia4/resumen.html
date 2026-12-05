@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chuleta de Historia · Tema 4</title>
+  <meta name="theme-color" content="#101a2b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/styles.css">
+  <style>
+    .chuleta h2 { font-size: 24px; font-weight: 700; margin: var(--s6) 0 var(--s3); }
+    .chuleta ul { list-style: none; padding: 0; margin: 0; }
+    .chuleta li { padding: var(--s2) 0; border-top: 1px solid var(--line); }
+    .chuleta li b { font-weight: 700; }
+    .chuleta li.fila { display: flex; gap: var(--s3); }
+    .chuleta .anio { flex: none; min-width: 3.2em; font-family: var(--font-display); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .chuleta .cinco { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2); padding: 0; }
+    .chuleta .cinco li { border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); padding: var(--s3); }
+    .chuleta .aviso { padding: var(--s3) var(--s4); border-radius: var(--r2); background: var(--hint-bg); border: 1px solid var(--hint); margin-top: var(--s4); font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="wrap chuleta">
+    <header class="hud">
+      <a class="icon-btn" href="./" aria-label="Volver a los planetas" style="display:grid;place-items:center;text-decoration:none">←</a>
+      <span class="brand">Chuleta de Historia</span>
+    </header>
+    <p class="kicker">Tema 4 · Entre la Antigüedad y el Medievo</p>
+    <h1>Lo esencial en una página</h1>
+    <p class="sub">Léela antes de jugar, o cuando un planeta se te atragante.</p>
+
+    <h2>⏳ Línea del tiempo</h2>
+    <ul id="crono"></ul>
+
+    <h2>🛡️ Los reinos germánicos (siglos V-IX)</h2>
+    <ul>
+      <li><b>Ciudades ⬇️ → campo ⬆️</b>: decaen las ciudades y el comercio a larga distancia; la economía se <b>ruraliza</b> (menos diversa, casi solo agraria).</li>
+      <li><b>El Estado se disuelve</b>: monarquías inestables que no pueden recaudar tributos.</li>
+      <li><b>Más poder para la nobleza guerrera</b>: los reyes no tienen recursos y recurren a sus ejércitos (guerras frecuentes, reinos repartidos entre hijos, monarquía electiva).</li>
+      <li><b>Campo autosuficiente</b>: aldeas y latifundios (nobleza e Iglesia) producen lo que necesitan.</li>
+      <li><b>Trabajo dependiente</b>: menos esclavos; familias campesinas trabajan a cambio de <b>protección</b>.</li>
+      <li><b>Comunidades de aldea</b>: campesinos libres en zonas aisladas, con autonomía.</li>
+    </ul>
+
+    <h2>👑 Carlomagno y el Imperio carolingio</h2>
+    <ul>
+      <li>Reino franco = germen del imperio. Carlomagno reina <b>768-814</b>: quiere <b>restaurar el Imperio romano</b> en Occidente y <b>difundir el cristianismo</b>.</li>
+      <li><b>Conquistas</b>: reino lombardo (772, a petición del papa; el centro de Italia queda para el papa), Sajonia, Frisia y Baviera; expediciones de castigo contra pueblos de las estepas y eslavos.</li>
+      <li><b>Marca Hispánica</b> (785-801): provincia frente al emirato de Córdoba. La gobiernan condes en nombre del rey franco hasta mediados del s. IX.</li>
+      <li><b>Gobierno</b>: capital <b>Aquisgrán</b>; <b>condes</b> vigilados por los <b>missi dominici</b>.</li>
+      <li><b>Verdún (843)</b>: tras una guerra por la herencia, el imperio se reparte en <b>Francia occidental</b> (París, luego capetos), <b>central</b> (Lotario I, con el título imperial) y <b>oriental</b> o Germania.</li>
+    </ul>
+
+    <h2>🏰 Origen del feudalismo (siglos IX-X)</h2>
+    <ul>
+      <li><b>Feudalismo</b>: sistema económico, social y político dominante en la Edad Media y Moderna. No fue uniforme: evolucionó.</li>
+      <li><b>Feudo o señorío</b>: propiedad que el rey cede a un noble con el <b>privilegio de gobernar a sus habitantes</b>; se hereda. A cambio: <b>juramento de fidelidad</b> y <b>ejércitos privados</b>.</li>
+      <li><b>Campesinos</b>: la esclavitud rural se disuelve → campesinos <b>libres</b> (granjas propias) y <b>dependientes</b> (dentro de los feudos). Quedan esclavos en las ciudades (reyes, alta nobleza, alto clero).</li>
+      <li><b>Violencia feudal</b>: los nobles atacan, roban, secuestran e imponen obligaciones ilegales para quitar tierras a los campesinos libres. Los feudos crecen a costa de los reyes (que se debilitan).</li>
+      <li>En el feudo el <b>señor</b> gobierna, hace normas, juzga y cobra impuestos en beneficio propio. Contexto: poder político frágil y fin del «bien público».</li>
+    </ul>
+
+    <h2>⚖️ La sociedad feudal</h2>
+    <ul>
+      <li><b>Sociedad estamental</b>: grupos cerrados (<b>estamentos</b>), por nacimiento, con derechos y deberes distintos: <b>nobleza, clero y campesinos</b>. Nobleza y clero, <b>privilegiados</b>.</li>
+      <li><b>Vasallaje</b>: el <b>señor</b> da <b>feudo y protección</b>; el <b>vasallo</b> jura <b>fidelidad</b> y ayuda con las armas.</li>
+      <li>Campesinos dependientes: <b>servidumbre</b> en los señoríos.</li>
+    </ul>
+
+    <h2>🌾 La economía feudal</h2>
+    <ul>
+      <li><b>Rural</b>, basada en la <b>tierra</b>: ganadería y agricultura extensivas (cereales).</li>
+      <li>Desde el <b>s. XI</b>: <b>molinos</b> de viento y agua y <b>arado de vertedera</b>.</li>
+      <li><b>Trabajo</b>: familias libres (propietarias en el <b>realengo</b>) y dependientes (<b>servidumbre</b> en los señoríos), no sobre todo esclavos como en Roma.</li>
+      <li><b>Comercio de proximidad</b>: ciudad y entorno, mercados semanales (productos agrarios por manufacturas).</li>
+      <li>Desde el <b>s. XII</b>: <b>larga distancia</b>, en <b>ferias anuales</b> (mercancías caras y exóticas, cereales y materias primas).</li>
+      <li>El mercado dependía de fuerzas <b>políticas e ideológicas</b>: poco crédito (la Iglesia lo ve como <b>usura</b>; lo hacen los judíos) y restricciones (prohibir sacar cereales en escasez).</li>
+      <li><b>Privilegios</b> económicos de nobleza y clero: impuestos, exenciones, monopolios.</li>
+      <li><b>Diezmo</b>: impuesto obligatorio de la <b>décima parte</b> de la producción para mantener al clero.</li>
+    </ul>
+
+    <h2>🧑‍✈️ Quién es quién</h2>
+    <ul id="gente"></ul>
+
+    <h2>📖 Glosario</h2>
+    <ul id="glosario"></ul>
+
+    <p class="aviso">⚠️ Estamentos, vasallaje y algunos datos de Carlomagno (coronación, Aquisgrán, missi dominici) no se ven completos en las fotos: compáralos con tu libro y con lo que dijo la profe.</p>
+  </main>
+  <script src="preguntas.js"></script>
+  <script>
+    var li = function (h) { return '<li>' + h + '</li>'; };
+    document.getElementById('crono').innerHTML = EVENTOS.map(function (e) { return '<li class="fila"><span class="anio">' + e.y + '</span><span>' + e.c + '</span></li>'; }).join('');
+    document.getElementById('gente').innerHTML = PERSONAS.map(function (p) { return li('<b>' + p.n + '</b>: ' + p.d + '.'); }).join('');
+    document.getElementById('glosario').innerHTML = TERMINOS.map(function (t) { return li('<b>' + t.t + '</b>: ' + t.d + '.'); }).join('');
+  </script>
+</body>
+</html>

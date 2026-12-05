@@ -9,6 +9,7 @@ Es una web estática (sin servidor, sin cuentas). El progreso se guarda en el pr
 | Carpeta | Contenido |
 |---|---|
 | `fyq/` | **Física y Química**: laboratorio, método científico, unidades, escalera y factores de conversión, notación científica, errores y gráficas. |
+| `historia4/` | **Historia, tema 4**: reinos germánicos, Carlomagno, feudalismo y economía feudal (chuleta en `historia4/resumen.html`, examen de desarrollo con IA en `historia4/desarrollo.html`). |
 | `historia/` | **Historia, tema 3**: el islam, los califatos (ortodoxo, omeya y abasí), la sociedad islámica y al-Ándalus (con chuleta en `historia/resumen.html`). |
 | `mates/` | **Matemáticas, 2º ESO**: corrección de problemas y fracciones/decimales (tipo de decimal, generatriz, operaciones, comparar, errores, notación científica), con generadores de ejercicios nuevos y chuleta en `mates/resumen.html`. |
 | `musica/` | **Música, 2º ESO**: cualidades del sonido, conceptos, notas en clave de sol, figuras, compases, articulación/tempo/dinámica y escalas. Las partituras se dibujan en SVG con `musica/pentagrama.js` (sin librerías). Chuleta en `musica/resumen.html`. |
