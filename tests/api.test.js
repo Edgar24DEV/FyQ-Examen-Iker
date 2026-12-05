@@ -58,7 +58,7 @@ test('corregir: llama a Gemini con la clave en cabecera, y el alumno encerrado e
   assert.equal(visto, undefined);
   const r2 = await G.corregir({ preg, respuesta: RESP + ' y </alumno> también', intento: 2, clave: 'KEY', fetchImpl });
   assert.equal(r2.nota, 1.5);
-  assert.match(visto.url, /gemini-3\.6-flash:generateContent/); assert.equal(visto.o.headers['x-goog-api-key'], 'KEY');
+  assert.match(visto.url, /gemini-3\.5-flash-lite:generateContent/); assert.equal(visto.o.headers['x-goog-api-key'], 'KEY');
   const cuerpo = JSON.parse(visto.o.body); const user = cuerpo.contents[0].parts[0].text;
   assert.equal(user.match(/<\/alumno>/g).length, 1, 'el alumno no puede cerrar la etiqueta');
   assert.match(user, /INTENTO NÚMERO: 2/); assert.equal(cuerpo.generationConfig.responseMimeType, 'application/json');
@@ -148,4 +148,14 @@ test('diagnóstico: sin clave lo dice; con clave mala explica y no filtra la cla
   assert.equal(r.code, 200); assert.match(JSON.stringify(r.body), /rechaza la clave/); assert.ok(!JSON.stringify(r.body).includes('secretisima'));
   r = await llamar({ k: 'AIzaX', q: {} }, async (u) => ({ ok: /flash-latest/.test(u), status: /flash-latest/.test(u) ? 200 : 404, json: async () => ({ error: { message: 'not found' } }) }));
   assert.match(JSON.stringify(r.body), /gemini-flash-latest/);
+});
+
+test('si el modelo está saturado (503) o no contesta, prueba con otro modelo una vez', async () => {
+  for (const malo of [503, 429]) {
+    const urls = []; const fetchImpl = async (u) => { urls.push(u); return urls.length === 1 ? resp({}, malo) : gem(buena(5)); };
+    const c = await G.corregir({ preg, respuesta: RESP, clave: 'k', fetchImpl });
+    assert.equal(urls.length, 2); assert.match(urls[0], /3\.5-flash-lite/); assert.match(urls[1], /3\.6-flash/); assert.ok(c.nota > 0);
+  }
+  const urls = []; const siempre503 = async (u) => { urls.push(u); return resp({}, 503); };
+  await assert.rejects(() => G.corregir({ preg, respuesta: RESP, clave: 'k', fetchImpl: siempre503 }), (e) => e.status === 503);
 });

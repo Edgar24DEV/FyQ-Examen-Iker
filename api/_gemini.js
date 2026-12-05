@@ -3,7 +3,8 @@
    La nota NUNCA la decide el modelo directamente: él puntúa criterio a criterio
    y aquí se acota cada criterio a su máximo y se suma. */
 
-const MODELO_DEFECTO = 'gemini-3.6-flash';
+const MODELO_DEFECTO = 'gemini-3.5-flash-lite';   // rápido y con cuota gratuita; piensa poco, ideal para corregir con rúbrica
+const MODELO_POTENTE = 'gemini-3.6-flash';
 const MODELO_RESPALDO = 'gemini-flash-latest';       // por si el nombre anterior ya no existe
 const MAX_RESPUESTA = 1200;
 const MIN_PALABRAS = 4;
@@ -115,9 +116,13 @@ async function llamar({ sistema, usuario, esquema, clave, modelo, fetchImpl }) {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 22000);
     return f(urlModelo(m), { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': clave }, body: cuerpo, signal: ctl.signal }).finally(() => clearTimeout(t));
   };
-  const pedirOk = (m) => pedir(m).catch((e) => { if (e && e.name === 'AbortError') { const x = new Error('tiempo'); x.status = 504; throw x; } throw e; });
+  const pedirOk = (m) => pedir(m).then((r) => r, (e) => { if (e && e.name === 'AbortError') return { ok: false, status: 504 }; throw e; });
   let r = await pedirOk(modelo);
-  if (r.status === 404 && modelo !== MODELO_RESPALDO) r = await pedirOk(MODELO_RESPALDO);
+  // Si el modelo no existe (404), está saturado (429/500/503) o no contesta (504), un único intento con otro modelo
+  if ([404, 429, 500, 503, 504].includes(r.status)) {
+    const otro = r.status === 404 ? MODELO_RESPALDO : (modelo === MODELO_POTENTE ? MODELO_DEFECTO : MODELO_POTENTE);
+    if (otro !== modelo) { const r2 = await pedirOk(otro); if (r2.ok || r.status === 404) r = r2; }
+  }
   if (!r.ok) { const e = new Error('gemini ' + r.status); e.status = r.status; throw e; }
   const j = await r.json();
   if (j.promptFeedback && j.promptFeedback.blockReason) { const e = new Error('bloqueado'); e.status = 422; throw e; }

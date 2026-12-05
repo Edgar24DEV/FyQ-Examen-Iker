@@ -44,7 +44,7 @@ La web es estática, pero la carpeta `api/` son funciones de Vercel que llaman a
 |---|---|---|
 | `GEMINI_API_KEY` | Sí | Clave de Google AI Studio |
 | `ACCESS_CODE` | Recomendada | Código que Iker teclea una vez; evita que cualquiera gaste tu cuota |
-| `GEMINI_MODEL` | No | Por defecto `gemini-3.6-flash` (si no existe, usa `gemini-flash-latest`) |
+| `GEMINI_MODEL` | No | Por defecto `gemini-3.5-flash-lite` (rápido; si está saturado o no existe, prueba `gemini-3.6-flash` o `gemini-flash-latest`) |
 | `MAX_POR_HORA` / `MAX_POR_DIA` | No | Límite por IP (40 / 400) |
 
 Tras cambiar variables hay que **redesplegar**. En GitHub Pages la web funciona, pero el examen de desarrollo avisa de que necesita Vercel.
