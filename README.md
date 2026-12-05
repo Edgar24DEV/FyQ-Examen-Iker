@@ -33,7 +33,24 @@ Abre `index.html` con doble clic. (O `python -m http.server` en esta carpeta y e
 
 **GitHub Pages**: en el repositorio → *Settings → Pages* → *Deploy from a branch* → rama `main`, carpeta `/(root)` → *Save*. En un minuto estará en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
 
-**Vercel**: *Add New → Project* → importa el repositorio → *Framework Preset: Other* → *Deploy*.
+**Vercel** (necesario para la corrección con IA): *Add New → Project* → importa el repositorio → *Framework Preset: Other* → antes de *Deploy* añade las variables de entorno de la sección siguiente.
+
+## Corrección con IA (Examen de desarrollo)
+
+La web es estática, pero la carpeta `api/` son funciones de Vercel que llaman a Gemini. La clave **nunca** va en el código: solo como variable de entorno en Vercel (*Project → Settings → Environment Variables*).
+
+| Variable | ¿Obligatoria? | Para qué |
+|---|---|---|
+| `GEMINI_API_KEY` | Sí | Clave de Google AI Studio |
+| `ACCESS_CODE` | Recomendada | Código que Iker teclea una vez; evita que cualquiera gaste tu cuota |
+| `GEMINI_MODEL` | No | Por defecto `gemini-3.6-flash` (si no existe, usa `gemini-flash-latest`) |
+| `MAX_POR_HORA` / `MAX_POR_DIA` | No | Límite por IP (40 / 400) |
+
+Tras cambiar variables hay que **redesplegar**. En GitHub Pages la web funciona, pero el examen de desarrollo avisa de que necesita Vercel.
+
+Probar en local con IA real: `GEMINI_API_KEY=tu_clave node tests/dev-server.js` (o `MOCK_GEMINI=1` para una IA simulada). Tests: `npm test`.
+
+Las preguntas, soluciones y rúbricas viven en `api/_banco.js` (el navegador nunca las recibe).
 
 > Ojo: ahora la portada está en la raíz. Física y Química está en `…/fyq/`, Historia en `…/historia/`, Matemáticas en `…/mates/` y Música en `…/musica/`.
 

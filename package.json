@@ -1,0 +1,7 @@
+{
+  "name": "mision-examenes",
+  "private": true,
+  "description": "Entrenamiento de exámenes (web estática) + corrección con IA (funciones de /api)",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test tests/api.test.js" }
+}

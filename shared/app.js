@@ -121,6 +121,11 @@
           <span class="p-txt"><b>Misión repaso</b><small>Las que más te han costado. ¡A por ellas!</small></span>
           <span class="go" aria-hidden="true">›</span>
         </button>` : ''}
+        ${CFG.desarrollo ? `<a class="planet special" href="${CFG.desarrollo}">
+          <span class="p-emoji" aria-hidden="true">✍️</span>
+          <span class="p-txt"><b>Examen de desarrollo</b><small>Responde con tus palabras y la IA te corrige</small></span>
+          <span class="go" aria-hidden="true">›</span>
+        </a>` : ''}
       </nav>
       <footer class="foot">
         <span>Misiones completadas: <b class="num">${perfil.misiones}</b> · Mejor racha: <b class="num">${perfil.record}</b></span>
