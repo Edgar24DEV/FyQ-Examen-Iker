@@ -133,3 +133,19 @@ test('http: límite por hora', async () => {
     const r = await post({ materia: 'historia', id: 'd2', respuesta: RESP }, { MAX_POR_HORA: '3' }); assert.equal(r.code, 429); assert.equal(r.body.error, 'limite');
   } finally { global.fetch = viejo; reiniciar(); }
 });
+
+test('diagnóstico: sin clave lo dice; con clave mala explica y no filtra la clave', async () => {
+  const diag = require('../api/diagnostico');
+  const llamar = async (env, fetchFalso) => {
+    const ant = { k: process.env.GEMINI_API_KEY, a: process.env.ACCESS_CODE, f: global.fetch };
+    process.env.GEMINI_API_KEY = env.k || ''; process.env.ACCESS_CODE = env.a || ''; if (fetchFalso) global.fetch = fetchFalso;
+    try { const res = mkRes(); await diag({ query: env.q || {} }, res); return res; }
+    finally { process.env.GEMINI_API_KEY = ant.k || ''; process.env.ACCESS_CODE = ant.a || ''; global.fetch = ant.f; }
+  };
+  let r = await llamar({ k: '' }); assert.match(JSON.stringify(r.body), /FALTA/);
+  r = await llamar({ k: 'AQ.secretisima', a: 'luna' }); assert.equal(r.code, 401);
+  r = await llamar({ k: 'AQ.secretisima', q: {} }, async () => ({ ok: false, status: 400, json: async () => ({ error: { message: 'API key not valid' } }) }));
+  assert.equal(r.code, 200); assert.match(JSON.stringify(r.body), /rechaza la clave/); assert.ok(!JSON.stringify(r.body).includes('secretisima'));
+  r = await llamar({ k: 'AIzaX', q: {} }, async (u) => ({ ok: /flash-latest/.test(u), status: /flash-latest/.test(u) ? 200 : 404, json: async () => ({ error: { message: 'not found' } }) }));
+  assert.match(JSON.stringify(r.body), /gemini-flash-latest/);
+});
